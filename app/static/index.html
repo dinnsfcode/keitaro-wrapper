@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кампании · Keitaro</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="topbar"><nav aria-label="Разделы"><button class="nav active" data-page="campaigns">Кампании</button><button class="nav" data-page="operations">Журнал</button></nav></header>
+    <div class="content">
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <section id="campaigns-page">
+        <div class="page-heading"><h1>Кампании</h1><button class="primary" id="new-campaign">Создать кампанию</button></div>
+        <section id="create-panel" class="panel" hidden>
+          <div class="panel-heading"><div><h2>Новая кампания</h2></div><button id="close-create" class="icon-button" aria-label="Закрыть форму">×</button></div>
+          <form id="create-form">
+            <div class="form-grid">
+              <label class="wide">Название кампании<input name="name" id="campaign-name" required maxlength="120" autocomplete="off"><small id="prefix-hint"></small></label>
+              <label>Код страны<input name="country" placeholder="Например, DE" minlength="2" maxlength="2" pattern="[A-Za-z]{2}" required value="DE"></label>
+              <label>Оффер<select name="offer_id" id="create-offer" required></select></label>
+              <label>Домен<select name="domain_id" id="domain" required></select></label>
+              <label>Группа<select name="group_id" id="group" required></select></label>
+              <label>Источник<select name="traffic_source_id" id="source" required></select></label>
+            </div>
+            <div class="form-footer"><button class="primary" type="submit">Создать кампанию</button></div>
+          </form>
+        </section>
+        <div class="workspace">
+          <section class="panel campaign-list-panel"><div class="list-heading"><h2>Список</h2><button id="reload-list" class="text-button" aria-label="Обновить список кампаний">Обновить</button></div><label class="search-label"><span class="sr-only">Поиск по загруженным кампаниям</span><input id="campaign-search" placeholder="Поиск по загруженным…" type="search"></label><div id="campaign-list" class="campaign-list"><p class="empty-small">Загружаем список…</p></div><button id="load-more" class="text-button load-more" hidden>Загрузить ещё</button></section>
+          <section id="editor-panel" class="panel editor-panel"><div class="empty-state"><p>Выберите кампанию из списка.</p></div></section>
+        </div>
+      </section>
+      <section id="operations-page" hidden><div class="page-heading"><div><h1>Журнал</h1><p class="muted">Последние 20 операций.</p></div><button id="reload-operations" class="secondary">Обновить</button></div><div id="operations-list" class="panel"></div></section>
+    </div>
+  </main>
+</body>
+</html>
